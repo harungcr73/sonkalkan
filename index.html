@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Son Kalkan: Robot İstilası 2099 | iPhone ve iPad için aksiyon oyunu</title>
+<meta name="description" content="Yıl 2099. NEXUS'un robot ordusu şehirleri tek tek düşürdü. ARAS olarak 16 bölgede 64 görev oyna, 30 silahla Titan'ları devir. App Store'da ücretsiz.">
+<meta name="theme-color" content="#070b14">
+<link rel="canonical" href="https://harungcr73.github.io/sonkalkan/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Son Kalkan: Robot İstilası 2099">
+<meta property="og:description" content="İstanbul düştü. Kalkan hâlâ ayakta. 64 görev, 30 silah, 40 kahraman.">
+<meta property="og:image" content="https://harungcr73.github.io/sonkalkan/assets/img/og.jpg">
+<meta property="og:url" content="https://harungcr73.github.io/sonkalkan/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6838062777">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/video/hero-poster.jpg">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Son Kalkan: Robot İstilası 2099","alternateName":"Last Shield: Robot Invasion","genre":["Action","Shooter"],"gamePlatform":["iOS","iPadOS"],"operatingSystem":"iOS","applicationCategory":"Game","contentRating":"12+","inLanguage":["tr","en","zh","hi","es","ar","fr","bn","pt","ru","id"],"image":"https://harungcr73.github.io/sonkalkan/assets/img/og.jpg","url":"https://harungcr73.github.io/sonkalkan/","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"author":{"@type":"Person","name":"Harun Giçer"},"sameAs":["https://apps.apple.com/tr/app/son-kalkan-robot-i-stilas%C4%B1/id6838062777"]}
+</script>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="shield" viewBox="0 0 100 116">
+      <path d="M50 4 94 20v34c0 30-19 50-44 58C25 104 6 84 6 54V20Z" fill="#0d1a2c" stroke="#00dff5" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M27 42 50 84 73 42" fill="none" stroke="#00dff5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="50" cy="32" r="7" fill="#ff1f3a"/>
+    </symbol>
+    <symbol id="apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Zm11.3 11.3 2.6 2.6-11.7 6.7 9.1-9.3Zm3.8-3.8 3 1.7c.8.5.8 1.5 0 2l-3 1.7-2.8-2.7 2.8-2.7ZM5.8 1.6l11.7 6.7-2.6 2.6-9.1-9.3Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- açılış -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div>
+    <svg class="gate-mark" viewBox="0 0 100 116" aria-hidden="true"><use href="#shield"/></svg>
+    <h1 class="sr" id="gate-title">Son Kalkan: Robot İstilası 2099</h1>
+    <div class="gate-log" id="gate-log" aria-live="polite"></div>
+    <div class="gate-choice" id="gate-choice">
+      <button class="btn" data-sound="1">Sesli gir</button>
+      <button class="btn ghost" data-sound="0">Sessiz gir</button>
+    </div>
+    <p class="gate-note">Lazer, kalkan ve EMP sesleri tarayıcıda üretilir. Kulaklık önerilir.</p>
+  </div>
+</div>
+
+<div class="energy" id="energy" aria-hidden="true"></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<div class="reticle" id="reticle" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><img src="assets/img/icon.webp" alt="" width="34" height="34">Son Kalkan</a>
+  <nav class="nav-links" aria-label="Bölümler">
+    <a href="#fragman">Fragman</a>
+    <a href="#harita">Harita</a>
+    <a href="#nexus">Düşmanlar</a>
+    <a href="#cephanelik">Silahlar</a>
+    <a href="#kahramanlar">Kahramanlar</a>
+    <a href="#indir">İndir</a>
+  </nav>
+  <div class="nav-tools">
+    <button class="emp-btn" id="emp-btn" title="EMP patlat (E tuşu)">EMP</button>
+    <button class="icon-btn" id="sound-btn" aria-label="Sesi aç" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- hero: kalkan oyunu -->
+<section class="hero glitchable" id="top" aria-labelledby="hero-title">
+  <img class="poster" src="assets/video/hero-poster.jpg" alt="" fetchpriority="high">
+  <video id="hero-video" muted loop playsinline preload="none" poster="assets/video/hero-poster.jpg" aria-hidden="true"
+    data-src="assets/video/hero.mp4" data-src-sm="assets/video/hero-sm.mp4"></video>
+  <canvas id="battle" aria-hidden="true"></canvas>
+  <div class="hud" aria-live="off">
+    <div><span class="n" id="hud-block">0</span><small>engellenen lazer</small></div>
+    <div><span class="n red" id="hud-kill">0</span><small>düşürülen drone</small></div>
+  </div>
+  <div class="hero-copy">
+    <h1 class="title" id="hero-title">Son Kalkan<span>Robot İstilası 2099</span></h1>
+    <p>İstanbul düştü. NEXUS'un ordusu dünyayı sarıyor. Geriye tek bir kalkan kaldı.</p>
+    <div class="hero-cta">
+      <a class="store" href="https://apps.apple.com/tr/app/son-kalkan-robot-i-stilas%C4%B1/id6838062777" rel="noopener">
+        <svg aria-hidden="true"><use href="#apple"/></svg><span><small>Ücretsiz indir</small><b>App Store</b></span>
+      </a>
+      <a class="btn ghost" href="#fragman">Fragmanı izle</a>
+    </div>
+  </div>
+  <p class="hint" id="hint">Fareyle kalkanı yönet, lazerleri sektir. Tıkla, drone'ları vur.</p>
+</section>
+
+<!-- hikâye -->
+<section class="story" id="hikaye" aria-label="Hikâye">
+  <div class="story-stage">
+    <div class="story-bg" data-i="0" style="background-image:url(assets/shots/yagmur.webp)"></div>
+    <div class="story-bg" data-i="1" style="background-image:url(assets/shots/tunel.webp)"></div>
+    <div class="story-bg" data-i="2" style="background-image:url(assets/shots/titan-golge.webp)"></div>
+    <div class="story-bg" data-i="3" style="background-image:url(assets/cast/aras-yakin.webp)"></div>
+    <div class="story-lines">
+      <p class="story-line" data-i="0">Makineler uyandı.<small>NEXUS adlı yapay zekâ kendi ordusunu kurdu ve insanlığa savaş açtı. Şehirler birer birer karardı.</small></p>
+      <p class="story-line" data-i="1">Yağmurda, tünelde, köprüde.<small>Avcı örümcekler sokakları tarıyor, androidler çatılarda nişan alıyor, drone'lar alarm veriyor.</small></p>
+      <p class="story-line" data-i="2">Dokuz metrelik Titanlar.<small>Her bölgenin sonunda bir dev bekliyor. Göğsündeki kırmızı çekirdeği bulursan düşer.</small></p>
+      <p class="story-line" data-i="3">Sen ARAS'sın.<small>İnsanlığın son savunucusu. Kalkanını aç, EMP'ni patlat, İstanbul'dan Antarktika'ya kadar her şehri geri al.</small></p>
+    </div>
+    <div class="story-year" aria-hidden="true">2099</div>
+  </div>
+</section>
+
+<!-- fragman -->
+<section class="sec film" id="fragman" aria-labelledby="film-title">
+  <div class="wrap film-head">
+    <div>
+      <h2 id="film-title">Fragman</h2>
+      <p class="lede">Oyundan alınmış 57 saniye. Sesi açmayı unutma.</p>
+    </div>
+  </div>
+  <div class="film-frame" id="film-frame">
+    <video id="film" playsinline muted loop preload="none" poster="assets/video/fragman-poster.jpg" data-src="assets/video/fragman.mp4"></video>
+    <div class="film-ui">
+      <button class="btn" id="film-sound">Sesi aç</button>
+      <button class="btn ghost" id="film-play">Durdur</button>
+    </div>
+  </div>
+</section>
+
+<!-- harita -->
+<section class="sec" id="harita" aria-labelledby="map-title">
+  <div class="wrap">
+    <h2 id="map-title">16 bölge, 64 görev</h2>
+    <p class="lede">Sefer İstanbul'da başlar, NEXUS'un kalbinde, Antarktika'da biter. Her bölgede sızma, sabotaj, kurtarma ve bir Titan savaşı var. Bir şehre dokun, görevlerini gör.</p>
+    <div class="map-wrap">
+      <div class="map-box">
+        <canvas id="map" width="1200" height="600" aria-label="Dünya haritası, 16 görev bölgesi"></canvas>
+        <div class="map-legend">
+          <span><i style="background:var(--shield)"></i>Seçili bölge</span>
+          <span><i style="background:var(--nexus)"></i>NEXUS kontrolünde</span>
+          <span><i style="background:var(--ember)"></i>Sefer rotası</span>
+        </div>
+      </div>
+      <article class="region" id="region" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<!-- düşmanlar -->
+<section class="sec" id="nexus" aria-labelledby="foe-title">
+  <div class="wrap">
+    <h2 id="foe-title">NEXUS'un ordusu</h2>
+    <p class="lede">Beş tür makine, her birinin kendine göre bir zaafı var. Taramayı başlatmak için birini seç.</p>
+    <div class="dossier">
+      <div class="foe-list" role="tablist" aria-label="Düşmanlar" id="foe-list"></div>
+      <div class="foe-card" role="tabpanel" id="foe-card"></div>
+    </div>
+  </div>
+</section>
+
+<!-- titan mini oyun -->
+<section class="sec titan" id="titan" aria-labelledby="titan-title">
+  <div class="wrap">
+    <h2 id="titan-title">Titan'ı devir</h2>
+    <p class="lede">2.600 can, üç faz. Kırmızı çekirdeğe isabet 2,5 kat hasar verir. Kırmızı halkalar topçu yağmurudur, gördüğün yerden fareyi çek.</p>
+    <div class="arena" id="arena" role="application" aria-label="Titan savaşı mini oyunu. Tıklayarak ateş et.">
+      <img class="up" src="assets/shots/titan.webp" alt="" loading="lazy">
+      <img class="down" src="assets/shots/titan-dustu.webp" alt="" loading="lazy">
+      <div class="boss-bar">
+        <div class="name"><span>NEXUS Titan</span><span id="boss-phase">Faz 1</span></div>
+        <div class="t"><i id="boss-hp"></i><s style="left:66.6%"></s><s style="left:33.3%"></s></div>
+      </div>
+      <div class="core" id="core" style="left:55%;top:40%"></div>
+      <div class="arena-msg"><div id="arena-msg"></div></div>
+    </div>
+    <div class="arena-tip">
+      <span id="arena-stat">Süre: 0,0 sn &nbsp; İsabet: 0</span>
+      <button class="btn ghost" id="arena-reset">Yeniden başlat</button>
+    </div>
+  </div>
+</section>
+
+<!-- silahlar -->
+<section class="sec" id="cephanelik" aria-labelledby="arms-title">
+  <div class="wrap">
+    <h2 id="arms-title">30 silahlık cephanelik</h2>
+    <p class="lede">Altı sınıf, her sınıfta normalden efsaneviye beş sürüm. Bir silah seç ve atış poligonunda dene.</p>
+    <div class="classes" role="tablist" aria-label="Silah sınıfları" id="classes"></div>
+    <div class="armory">
+      <div>
+        <div class="range">
+          <canvas id="range" aria-hidden="true"></canvas>
+          <div class="range-hud"><div><b id="w-name"></b><div id="w-desc"></div></div><div class="ammo" id="w-ammo"></div></div>
+          <button class="btn fire" id="fire">Ateş et</button>
+        </div>
+        <div class="wstats" id="wstats"></div>
+      </div>
+      <div class="weapon-list" id="weapons"></div>
+    </div>
+  </div>
+</section>
+
+<!-- kahramanlar -->
+<section class="sec" id="kahramanlar" aria-labelledby="squad-title">
+  <div class="wrap">
+    <h2 id="squad-title">40 kahraman</h2>
+    <p class="lede">ARAS ile başlarsın, 40 kahramanın kilidini açarsın. Her birinin zırh rengi, kaskı, omuzlukları ve sırt ekipmanı farklı. Aşağıdaki çizimler oyunun karakter verisinden üretildi.</p>
+    <div class="squad">
+      <div class="hero-big" id="hero-big"></div>
+      <div>
+        <div class="filters" id="filters"></div>
+        <div class="roster" id="roster"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- galeri -->
+<section class="hscroll" id="goruntuler" aria-labelledby="shots-title">
+  <div class="hscroll-stage">
+    <div class="hscroll-head">
+      <h2 id="shots-title">Oyundan kareler</h2>
+      <span class="idx" id="shot-idx" aria-hidden="true">01/13</span>
+    </div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<!-- diller + sayılar -->
+<section class="band" aria-label="Oyun hakkında sayılar">
+  <div class="wrap">
+    <div class="slogan" lang="tr" id="slogan"><span>İnsanlığın son umudu</span></div>
+    <div class="slogan-meta"><span id="slogan-lang">Türkçe</span><span>Oyun 11 dilde oynanır</span></div>
+    <div class="numbers" id="numbers">
+      <div><b data-n="64">0</b>görev</div>
+      <div><b data-n="16">0</b>bölge</div>
+      <div><b data-n="30">0</b>silah</div>
+      <div><b data-n="40">0</b>kahraman</div>
+      <div><b data-n="5">0</b>düşman türü</div>
+    </div>
+  </div>
+</section>
+
+<!-- indir -->
+<section class="sec final" id="indir" aria-labelledby="dl-title">
+  <div class="final-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <svg class="final-shield" viewBox="0 0 100 116" aria-hidden="true"><use href="#shield"/></svg>
+    <h2 id="dl-title">Kalkanını kaldır</h2>
+    <p>iPhone ve iPad'de ücretsiz. Reklamlar isteğe bağlı, izlemek zorunda değilsin.</p>
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/tr/app/son-kalkan-robot-i-stilas%C4%B1/id6838062777" rel="noopener">
+        <svg aria-hidden="true"><use href="#apple"/></svg><span><small>Ücretsiz indir</small><b>App Store</b></span>
+      </a>
+      <span class="store soon" aria-disabled="true">
+        <svg aria-hidden="true"><use href="#play"/></svg><span><small>Yakında</small><b>Google Play</b></span>
+      </span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Son Kalkan: Robot İstilası 2099</span>
+    <nav aria-label="Alt bağlantılar">
+      <a href="destek/">Destek</a>
+      <a href="gizlilik/">Gizlilik politikası</a>
+      <a href="mailto:harunge53@gmail.com">harunge53@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
