@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://harungcr73.github.io/sonkalkan/sitemap.xml
+Sitemap: https://sonkalkan.vercel.app/sitemap.xml
